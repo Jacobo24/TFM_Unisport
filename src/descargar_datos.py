@@ -1,6 +1,6 @@
 """Descarga el dataset abierto de Wyscout (Pappalardo et al., 2019) desde Figshare.
 
-Uso:  python descargar_datos.py
+Uso (desde la raíz del proyecto):  python src/descargar_datos.py
 Guarda los ficheros en data/raw/ y descomprime los eventos y partidos de LaLiga.
 Los ficheros ya descargados se saltan, así que se puede volver a lanzar sin problema.
 
@@ -12,7 +12,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-DESTINO = Path(__file__).resolve().parent / "data" / "raw"
+# Raíz del proyecto: este script está en src/, así que se sube un nivel.
+RAIZ = Path(__file__).resolve().parents[1]
+DESTINO = RAIZ / "data" / "raw"
 BASE = "https://ndownloader.figshare.com/files/"
 
 # Competiciones que se descomprimen de events.zip y matches.zip.
